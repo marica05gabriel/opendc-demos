@@ -1,0 +1,56 @@
+{
+    "name": "9.adaptive_traces_facebook",
+    "topologies": [
+        {
+            "importFrom": "topologies/7.checkpointing/surfsara.json"
+        }
+    ],
+    "workloads": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "workload_traces/surf_month"
+            }
+        }
+    ],
+    "failureModels": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "failure_traces/Facebook_user_reported.parquet"
+            }
+        }
+    ],
+    "checkpointModels": [
+        null,
+        {
+            "interval": "15 min",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "interval": "1 h",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "interval": "6 h",
+            "duration": "2 min",
+            "intervalScaling": 1
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": "1h",
+            "printFrequency": 24,
+            "filesToExport": [
+                "host",
+                "powerSource",
+                "service",
+                "task"
+            ]
+        }
+    ]
+}

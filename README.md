@@ -62,3 +62,11 @@ To set this up:
 5. Open one of the demo notebooks (e.g. `1.first_experiment.ipynb`) and, when prompted to select a Python interpreter, choose the `.venv_opendc` environment you just created.
 
 You are now ready to run the demos.
+
+
+### Java
+Ubuntu 26.04.1 LTS, using sdk
+* List available versions: `sdk list java`
+* Install new version: e.g. `sdk install java 21.0.0.0+35-open`
+* Select java version you want to use, for current session:  `sdk use java 21.0.0.0+35-open`
+* Make it default: `sdk default java 21.0.0.0+35-open`

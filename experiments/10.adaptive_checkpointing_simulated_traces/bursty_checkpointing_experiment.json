@@ -1,0 +1,70 @@
+{
+    "name": "10.adaptive_sim_bursty",
+    "topologies": [
+        {
+            "importFrom": "topologies/7.checkpointing/surfsara.json"
+        }
+    ],
+    "workloads": [
+        {
+            "type": "trace",
+            "source": {
+                "type": "named",
+                "name": "workload_traces/surf_month"
+            }
+        }
+    ],
+    "failureModels": [
+        {
+            "type": "custom",
+            "interArrival": {
+                "type": "weibull",
+                "alpha": 0.45,
+                "beta": 1.0
+            },
+            "duration": {
+                "type": "constant",
+                "value": 0.25
+            },
+            "hostFraction": {
+                "type": "constant",
+                "value": 0.5
+            }
+        }
+    ],
+    "checkpointModels": [
+        null,
+        {
+            "interval": "15 min",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "interval": "1 h",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "interval": "6 h",
+            "duration": "2 min",
+            "intervalScaling": 1
+        },
+        {
+            "interval": "10 min",
+            "duration": "2 min",
+            "intervalScaling": 1.5
+        }
+    ],
+    "exportModels": [
+        {
+            "exportInterval": "1h",
+            "printFrequency": 24,
+            "filesToExport": [
+                "host",
+                "powerSource",
+                "service",
+                "task"
+            ]
+        }
+    ]
+}

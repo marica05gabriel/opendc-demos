@@ -32,26 +32,50 @@
         }
     ],
     "checkpointModels": [
-        null,
         {
+            "type": "none"
+        },
+        {
+            "type": "static",
             "interval": "15 min",
             "duration": "2 min",
             "intervalScaling": 1
         },
         {
+            "type": "static",
             "interval": "1 h",
             "duration": "2 min",
             "intervalScaling": 1
         },
         {
+            "type": "static",
             "interval": "6 h",
             "duration": "2 min",
             "intervalScaling": 1
         },
         {
+            "type": "static",
             "interval": "10 min",
             "duration": "2 min",
             "intervalScaling": 1.5
+        },
+        {
+            "type": "adaptive",
+            "model": "daly",
+            "windowSize": "6 hours",
+            "priorMtbf": "6 hours",
+            "minInterval": "5 minutes",
+            "maxInterval": "12 hours",
+            "duration": "2 min"
+        },
+        {
+            "type": "adaptive",
+            "model": "young",
+            "windowSize": "6 hours",
+            "priorMtbf": "6 hours",
+            "minInterval": "5 minutes",
+            "maxInterval": "12 hours",
+            "duration": "2 min"
         }
     ],
     "exportModels": [
